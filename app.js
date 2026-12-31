@@ -264,5 +264,6 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(drag){dra
 addEventListener('hashchange',()=>{rMsg='';sheet();render()});
 let ly=0;$('#v').addEventListener('scroll',()=>{const y=$('#v').scrollTop;if(Math.abs(y-ly)<8)return;$('#fab').classList.toggle('off',y>ly&&y>120);ly=y},{passive:true});
 $('#fab').innerHTML=I('plus',28);render();
-const vocDaily=()=>{if(S.on&&S.voc.on&&S.voc.last!==day()){S.voc.last=day();save();setTimeout(vocPush,900)}};vocDaily();document.addEventListener('visibilitychange',()=>{if(!document.hidden)vocDaily()});
+{const s=$('#spl'),end=()=>s.remove();s.addEventListener('click',()=>{s.className='x';setTimeout(end,220)});setTimeout(end,3150)}
+const vocDaily=()=>{if(S.on&&S.voc.on&&S.voc.last!==day()){S.voc.last=day();save();setTimeout(vocPush,$('#spl')?3700:900)}};vocDaily();document.addEventListener('visibilitychange',()=>{if(!document.hidden)vocDaily()});
 }
